@@ -1,1 +1,2 @@
-# intzip Algorithm Description
+_Intzip_ is a lossless compression algorithm for strictly increasing lists of unsigned integers.
+

@@ -1,8 +1,8 @@
-IntZip is a lossless compression algorithm for strictly increasing lists of unsigned integers.
+_IntZip_ is a lossless compression algorithm for strictly increasing lists of unsigned integers.
 
-The algorithm compresses a suitable list of unsigned integers to a (whenever possible) shorter list of the same integer format. That is, given a set of unsigned integers in 16, 32, or 64 bit size, the algorithm may be applied after the list has been sorted by value and provides a reduced list of the same bit size that can be efficently decompressed to the original list. Also efficient random access is possible, i.e., one can tell whether or not a particular integer is contained in the original list without the need of decompressing the whole list.
+The algorithm compresses a suitable list of integers to a (whenever possible) shorter list of the same integer format. An arbitrary set of integers, i.e., a collection of unique numbers where the order does not matter, may be  transformed into suitable input data by way of translation and sorting.
 
-The compression quality depends on the diversity of a list, rather than the size. Therefore, intzip can produce on increasing integer lists in most cases much better compression results than common compression algorithms. For example:
+The algorithm applies a combination of differential calculation, run-length encoding and bit compression (see  [../Algorithm-Description](Algorithm Description) for details). The quality of compression depends on diversity rather than the size of input. Therefore, _IntZip_ can produce on suitable integer lists in most cases much better compression results than general compression algorithms. For example:
 
 * The complete list of all 65536 16-bit numbers has a trivial structure and can be compressed to just 6 bytes.
 

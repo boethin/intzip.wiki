@@ -1,8 +1,8 @@
 _IntZip_ is a lossless compression algorithm for strictly increasing lists of unsigned integers.
 
-The algorithm compresses a suitable list of integers to a (whenever possible) shorter list of the same integer format. An arbitrary set of integers, i.e., a collection of unique numbers where the order does not matter, may be  transformed into suitable input data by way of translation and sorting.
+A suitable list of integers can be encoded to a (whenever possible) shorter list of the same integer format. An arbitrary set of integers, i.e., a collection of unique numbers where the order does not matter, may be  transformed into suitable input data by way of translation and sorting.
 
-The algorithm applies a combination of differential calculation, run-length encoding and bit compression (see  [Algorithm Description](Algorithm Description) for details). The quality of compression depends on diversity rather than the size of input. Therefore, _IntZip_ can produce on suitable integer lists in most cases much better compression results than general compression algorithms. For example:
+The algorithm applies a combination of differential calculation, run-length encoding and bit compression (see  [Algorithm Description](Algorithm Description) for details). The quality of compression depends on diversity rather than size of input. Therefore, _IntZip_ can produce on suitable integer lists in most cases much better compression results than general compression algorithms. For example:
 
 * The complete list of all 65536 16-bit numbers has a trivial structure and can be compressed to just 6 bytes.
 

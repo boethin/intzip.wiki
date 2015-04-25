@@ -6,7 +6,7 @@ The algorithm applies a combination of differential calculation, run-length enco
 
 * The complete list of all 65536 16-bit numbers has a trivial structure and can be compressed to just 6 bytes.
 
-* The list of all ~252K Unicode Code Points (32-bit numbers between 0 and 0x10ffff) doesn't have trivial structure, but contains a lot of contiguous intervals. It can be compressed to a list of ~14K 32-bit integers, i.e. reduced by 95%, while 'gzip --best' applied to the same data does only ~50%.
+* The list of all ~252K Unicode Code Points (32-bit numbers between 0 and 0x10ffff) doesn't have a trivial structure, but contains a lot of contiguous intervals. It can be compressed to a list of 700 32-bit integers, i.e. reduced by 99.7% (a 'gzip --best' compression of the same data does only ~50%).
 
-* There are 91 Fibonacci numbers greater than 1 and less than 2^64. This list is very hard to compress without knowledge of the special construction rule, because the numbers increase enormously fast. Here, IntZip achieves about 24% reduction by way of bit compression, wich is roughly the same reduction as obtained by 'gzip --best' when applied to the same data.
+* There are 91 Fibonacci numbers greater than 1 fitting into 64 bit. This list is very hard to compress without knowledge of the special construction rule, because the numbers increase enormously fast. Here, IntZip achieves about 32% reduction by way of bit compression, wich is roughly the same reduction as obtained by 'gzip --best' applied to the same data.
 

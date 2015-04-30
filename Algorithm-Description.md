@@ -1,5 +1,31 @@
 ## Encoding Format
 
+* The encoding result of an empty list is an empty list. Assume the list is not empty from now on.
+* The encoded result is presented as a list of integers, but is to be considered as a continuous bit stream. That is, for the purpose of the algorithm description, the integers can be thought as concatenated together.
+* The encoding result consists of one or more [chunks](#chunk-format) of variable length. Each chunk starts with a header part that contains information about the length of the chunk so that one can read a chunk to the end after examining header information.
+* Chunks are independent of each other. That is, each chunk encodes some part of the input list and the result of decoding is obtained by concatenating the result of each chunk.
+
+## Chunk Format
+
+A chunk is a bit stream consisting of header bits and a (possibly empty) body part. The chunk header consists of the following fields:
+
+* `length`
+* `bitsize`
+* `base`
+* `first`
+
+The chunk body is empty in case of either `length`= 0 or `bitsize`= 0. Otherwise it is the result of [Buffered Run-length encoding](#buffered-run-length-encoding) applied to a stream of bit-blocks, where the `length` value determines the number of blocks and the `bitsize` value the size of each block. The stream encodes a non-empty integer list `n[0], ..., n[k]`, where `n[i+1] > n[i]` for `i = 0 .. length-1`, in the following way:
+
+* `n[0] = first`
+* `n[i] = d[i-1] + n[i-1] + base` for `0 < i < k`, where d[i] is obtained from the bit-block at the `i`-th position in the stream.
+
+The `base` value is set to the smallest difference between two consecutive integers, while `bitsize` is the number of bits need to represent each `d[i]`, i.e.:
+
+* `base = min( n[i] - n[i-1] )`
+* `bitsize = ceil(log2( max([n[i]-n[i-1]]) - base ))` where `log2(0) = 0`
+
+Thus, the bit stream encodes a sequence of `length+1` strictly increasing integers where `bitsize` vanishes in case of constant differences.
+
 ## Delta Chunk Splitting
 
 ## Buffered Run-length encoding

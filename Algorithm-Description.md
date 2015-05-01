@@ -28,6 +28,8 @@ Thus, the bit stream encodes a sequence of `length+1` strictly increasing intege
 
 ## Delta Chunk Splitting
 
+The crucial part in the encoding procedure is to find a partition of the given list in a way that the total number of bits needed in all chunks together is minimal. For example, encoding a list like 0,1,2, ..., 999, 1000000 with a single chunk would require a large `bitsize` 1000 times, while most of the elements are equidistant and could be thus stored with zero `bitsize`. In this case, an optimal partition is obvious, while the problem is not trivial in general.
+
 ## Buffered Run-length encoding
 
 ## Number compression

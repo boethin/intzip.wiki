@@ -22,7 +22,7 @@ The chunk body is empty in case of either `length = 0` or `bitsize = 0`. Otherwi
 The `base` value is set to the smallest difference between two consecutive integers, while `bitsize` is the number of bits needed to represent each `d[i]`, i.e.:
 
 * `base = min(n[i] - n[i-1])`
-* `bitsize = ceil(log2(max([n[i]-n[i-1]]) - base ))` where `log2(0) = 0`
+* `bitsize = ceil(log2(max([n[i]-n[i-1]]) - base))` where `log2(0) = 0`
 
 Thus, the bit stream encodes a sequence of `length+1` strictly increasing integers where `bitsize` vanishes if the sequence is equidistant, i.e., has constant differences.
 

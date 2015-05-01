@@ -45,6 +45,8 @@ A _Delta Point_ is a position within the given input stream, where the number bi
 
 By way of an increment function, that expands an existing chunk with a new difference, we can accomplish the procedure efficiently by maintaining three chunks simultaneously: the current chunk as well as the two chunks that would arise if we would split at the last remembered Delta Point. Thus, the algorithm runs nearly within a single loop, with some re-locations in the case of splitting at a remembered Delta Point.
 
+Note that the algorithm of chunk splitting does not effect the encoding format and thus not the decoding procedure, so further improvements to the algorithm can be implemented without breaking the compatibility of with encoded data that was encoded with an earlier version.
+
 ## Buffered Run-length encoding
 
 ## Number compression

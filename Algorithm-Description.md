@@ -30,17 +30,23 @@ Thus, the bit stream encodes a sequence of `length+1` strictly increasing intege
 
 The crucial part in the encoding procedure is to find a partition of the given list in a way that the total number of bits needed in all chunks together is minimal. For example, encoding a list like 0,1,2, ..., 999, 1000000 with a single chunk would require a large bitsize 1000 times, while most of the elements are equidistant and could thus be stored with zero bitsize. In this case, an optimal partition is obvious, while the problem is not trivial in general.
 
-While determining an optimal solution would be quite complex and very expensive in terms of run time, the Delta Chunk Split algorithm is intended to provide a simple and fast approximation to the optimal solution.
+While determining an optimal solution would be quite complex and expensive in terms of run time, the _Delta Chunk Split_ algorithm is intended to provide a simple and fast approximation to the optimal solution.
 
-Let `cost` be the total number of bits needed to store a chunk, i.e.:
+Let `cost` denote the total number of bits needed to store a chunk, i.e.:
 
 * `cost = cost(header) + length * bitsize`
 
-`cost(header)` is the bit need to store the chunk header and can be slided as it's bounded while the product of `length` and `bitsize` is crucial.
+A _Delta Point_ is a position within the given input stream, where the number bits need to store the differences changes, i.e. where `log2(max(n[i] - n[i-1]))` increases. Only Delta Points come in question for split up chunks at a position. On every Delta Point we do the following:
+
+* If the `bitsize` was 0 before, split and start a new chunk.
+* Otherwise:
+  * If there was an earlier Delta Point, compare the cost of the current chunk with the sum of the two chunks that would arise if we would split at the earlier Delta Point. If the sum is less then the current cost, split at the earlier Delta Point.
+  * Otherwise, remember this Delta Point for the next comparison.
+
+By way of an increment function, that expands an existing chunk with a new difference, we can accomplish the procedure efficiently by maintaining three chunks simultaneously: the current chunk as well as the two chunks that would arise if we would split at the last remembered Delta Point. Thus, the algorithm runs nearly within a single loop, with some re-locations in the case of splitting at a remembered Delta Point.
 
 ## Buffered Run-length encoding
 
 ## Number compression
-
 
 

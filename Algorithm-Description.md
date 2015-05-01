@@ -30,6 +30,14 @@ Thus, the bit stream encodes a sequence of `length+1` strictly increasing intege
 
 The crucial part in the encoding procedure is to find a partition of the given list in a way that the total number of bits needed in all chunks together is minimal. For example, encoding a list like 0,1,2, ..., 999, 1000000 with a single chunk would require a large bitsize 1000 times, while most of the elements are equidistant and could thus be stored with zero bitsize. In this case, an optimal partition is obvious, while the problem is not trivial in general.
 
+While determining an optimal solution would be quite complex and very expensive in terms of run time, the Delta Chunk Split algorithm is intended to provide a simple and fast approximation to the optimal solution.
+
+Let `cost` be the total number of bits needed to store a chunk, i.e.:
+
+* `cost = cost(header) + length * bitsize`
+
+`cost(header)` is the bit need to store the chunk header and can be slided as it's bounded while the product of `length` and `bitsize` is crucial.
+
 ## Buffered Run-length encoding
 
 ## Number compression
